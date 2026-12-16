@@ -8,30 +8,42 @@ Drafts considered and rejected:
   prospect's trigger, which the brief weighs first.
 - Subject lines built on curiosity gaps ("quick question", "thoughts?"):
   short, but vague clickbait that says nothing about the prospect.
+- The previous draft's double ask (a 12-minute call AND reply "send"):
+  two CTAs split the reply; the brief wants exactly one.
+- A referral P.S. ("who owns this?"): a classic, but it smuggles in a
+  second CTA and breaks the single-ask rule.
 
-The sent formula wins on the brief's order: three distinct subject
-variants (pain, trigger, result-without-cost), a two-sentence opener
-whose placeholders a rep fills in seconds, one low-friction CTA
-(reply "send" beats booking a call), a proof slot, and a day-3
-follow-up that gives an easy "later" exit. Every slot is product-
-agnostic, so the same skeleton carries any offer.
+The final formula wins on the brief's order: four subject variants on
+four different angles (pain, trigger, peer proof, time saved), an
+opener that runs trigger -> hidden cost in two sentences, one value
+line (outcome + mechanism + no tradeoff) backed by a named proof slot
+with a timeframe, and a single low-friction CTA — reply "send" for an
+example built from the prospect's own asset, no call or deck. The
+day-3 follow-up repeats that one ask and adds an easy "later" exit.
+Every slot is product-agnostic, so any sales team can fill it in
+seconds and send.
 """
 
 import os
 import sys
 
-TEXT = """SUBJECT (pick one):
-1. {{first_name}}, quick idea for {{company}}'s {{pain_point}}
-2. Saw {{trigger}} at {{company}} — worth a look?
-3. {{result}} without {{usual_cost}}
+TEXT = """FORMULA — replace every {{slot}}, pick one subject, send.
 
-Hi {{first_name}} — saw {{trigger: launch / hire / post}} at {{company}}. Teams like yours usually lose {{pain: hours / deals}} to {{problem}}; {{product}} fixes that by {{one-line mechanism}}, so you get {{measurable_result}} without {{tradeoff}}. {{proof: customer + number}}.
+SUBJECT:
+1. {{first_name}}, an idea for {{company}}'s {{pain_point}}
+2. Saw {{trigger}} at {{company}} — worth fixing {{pain}}?
+3. How {{peer}} got {{result}} without {{usual_cost}}
+4. {{company}}'s {{process}}, in {{time_saved}}?
 
-Worth a 12-minute look Thursday? Reply "send" and I'll share one example built on {{company}}'s own {{asset/data}} first — no call needed.
+Hi {{first_name}} — noticed {{specific_trigger: launch / hire / post}} at {{company}}. When that happens, {{team}} often loses {{cost: hours / deals}} to {{problem}}.
 
-— {{sender}}
+{{product}} helps {{similar_teams}} {{measurable_outcome}} by {{one-line_mechanism}}, without {{tradeoff}}. {{customer}} got {{proof_number}} in {{timeframe}}.
 
-FOLLOW-UP (day 3): {{first_name}}, floating this up. If {{pain_point}} isn't a priority, reply "later" and I'll close the loop. If it is, "send" gets you the {{company}} example."""
+Want a 2-minute example built from {{company}}'s own {{asset/data}}? Reply "send" and it's yours — no call, no deck. Not useful? Delete it.
+
+— {{sender_name}}, {{sender_company}}
+
+FOLLOW-UP (day 3): {{first_name}}, floating this to the top. Reply "send" for the {{company}} example, or "later" and I'll close the loop — either answer helps."""
 
 
 def main() -> int:
